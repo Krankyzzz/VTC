@@ -107,27 +107,78 @@
         <p>Measured by the operator, comparing the months before and after drivers completed the programme.</p>
       </header>
       <div>
-        <div class="table-scroll">
-          <table>
-            <caption>Results from [Operator name], [number] drivers, [period before] compared with [period after]</caption>
-            <thead>
-              <tr>
-                <th scope="col">Measure</th>
-                <th scope="col" class="num">Before</th>
-                <th scope="col" class="num">After</th>
-                <th scope="col" class="num">Change</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- EDIT: replace every XX with the operator's real figures, and rename or remove rows to match what they track. -->
-              <tr><th scope="row">Accidents and incidents</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
-              <tr><th scope="row">Harsh braking events per 1,000 km</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
-              <tr><th scope="row">Speeding alerts per month</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
-              <tr><th scope="row">Passenger complaints about driving</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
-            </tbody>
-          </table>
+        <!-- EDIT: one panel and one tab per operator. Replace each XX with real figures, rename the tabs, and copy a panel and a tab to add more operators. -->
+        <div class="sheet">
+        <div class="sheet-panel" role="tabpanel" id="sheet-a" aria-labelledby="tab-a">
+          <div class="table-scroll">
+            <table>
+              <caption>Operator A: [number] drivers, [period before] compared with [period after]</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Measure</th>
+                  <th scope="col" class="num">Before</th>
+                  <th scope="col" class="num">After</th>
+                  <th scope="col" class="num">Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                  <tr><th scope="row">Accidents and incidents</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
+                  <tr><th scope="row">Harsh braking events per 1,000 km</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
+                  <tr><th scope="row">Speeding alerts per month</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
+                  <tr><th scope="row">Passenger complaints about driving</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <p class="footnote">Figures supplied by the operator and shared with permission.</p>
+        <div class="sheet-panel" role="tabpanel" id="sheet-b" aria-labelledby="tab-b" hidden>
+          <div class="table-scroll">
+            <table>
+              <caption>Operator B: [number] drivers, [period before] compared with [period after]</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Measure</th>
+                  <th scope="col" class="num">Before</th>
+                  <th scope="col" class="num">After</th>
+                  <th scope="col" class="num">Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                  <tr><th scope="row">Accidents and incidents</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
+                  <tr><th scope="row">Harsh braking events per 1,000 km</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
+                  <tr><th scope="row">Speeding alerts per month</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
+                  <tr><th scope="row">Passenger complaints about driving</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="sheet-panel" role="tabpanel" id="sheet-c" aria-labelledby="tab-c" hidden>
+          <div class="table-scroll">
+            <table>
+              <caption>Operator C: [number] drivers, [period before] compared with [period after]</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Measure</th>
+                  <th scope="col" class="num">Before</th>
+                  <th scope="col" class="num">After</th>
+                  <th scope="col" class="num">Change</th>
+                </tr>
+              </thead>
+              <tbody>
+                  <tr><th scope="row">Accidents and incidents</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
+                  <tr><th scope="row">Harsh braking events per 1,000 km</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
+                  <tr><th scope="row">Speeding alerts per month</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
+                  <tr><th scope="row">Passenger complaints about driving</th><td class="num">XX</td><td class="num">XX</td><td class="change">XX%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+          <div class="sheet-tabs" role="tablist" aria-label="Operators">
+            <button type="button" role="tab" id="tab-a" aria-controls="sheet-a" aria-selected="true">Operator A</button>
+            <button type="button" role="tab" id="tab-b" aria-controls="sheet-b" aria-selected="false" tabindex="-1">Operator B</button>
+            <button type="button" role="tab" id="tab-c" aria-controls="sheet-c" aria-selected="false" tabindex="-1">Operator C</button>
+          </div>
+        </div>
+        <p class="footnote">Figures supplied by each operator and shared with permission.</p>
       </div>
     </div>
   </section>
@@ -334,6 +385,31 @@
       meta.textContent = btn.dataset.meta;
       quote.textContent = btn.dataset.quote;
       cite.textContent = btn.dataset.cite;
+    });
+  });
+})();
+
+/* Results: switch between operators like sheets in a workbook */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.sheet-tabs [role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var next;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else return;
+      select(next);
+      next.focus();
+      e.preventDefault();
     });
   });
 })();
