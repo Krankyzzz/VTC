@@ -92,11 +92,12 @@ a { color: inherit; }
   text-decoration: none;
 }
 
-.brand::before {
-  content: "";
-  width: 2.4rem;
-  height: 1.1rem;
-  background: var(--bus-road) center / contain no-repeat;
+.brand-logo {
+  height: 2.6rem;
+  width: auto;
+  padding: 3px;
+  background: var(--white);
+  border-radius: 6px;
 }
 
 .brand span { font-weight: 400; opacity: 0.8; margin-left: 0.4rem; }
